@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HelpDesk Pro - Telecom Support</title>
+    <style>
+      /* Early loading screen styles - inline for immediate display */
+      #initial-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: linear-gradient(135deg, #F5F7FA 0%, #E8EBF0 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      
+      .early-logo {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #0062FF 0%, #4D8AFF 100%);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 800;
+        font-size: 24px;
+        margin-bottom: 24px;
+        box-shadow: 0px 8px 32px rgba(0, 98, 255, 0.3);
+        animation: pulse 2s infinite ease-in-out;
+      }
+      
+      .early-title {
+        color: #1A2A35;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        text-align: center;
+      }
+      
+      .early-subtitle {
+        color: #5A6B7D;
+        font-size: 16px;
+        margin-bottom: 32px;
+        text-align: center;
+      }
+      
+      .early-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid #E0E0E0;
+        border-top: 3px solid #0062FF;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes pulse {
+        0%, 100% { 
+          transform: scale(1);
+          box-shadow: 0px 8px 32px rgba(0, 98, 255, 0.3);
+        }
+        50% { 
+          transform: scale(1.05);
+          box-shadow: 0px 12px 40px rgba(0, 98, 255, 0.4);
+        }
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* Hide initial loader when React mounts */
+      .react-mounted #initial-loader {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Initial loading screen shown immediately -->
+      <div id="initial-loader">
+        <div class="early-logo">H</div>
+        <div class="early-title">HelpDesk Pro</div>
+        <div class="early-subtitle">Professional Telecom Support</div>
+        <div class="early-spinner"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
